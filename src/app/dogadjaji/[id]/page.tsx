@@ -1,5 +1,7 @@
-import { EventDto } from "@/shared/types";
+import { EventDto, SeatsDto } from "@/shared/types";
 import EventCard from "@/components/EventCard";
+import ReservationForm from "@/components/ReservationForm";
+import SeatsInfo from "@/components/SeatsInfo";
 
 export default async function DogadjajPage({
     params,
@@ -14,10 +16,14 @@ export default async function DogadjajPage({
     }
     const event = (await res.json()) as EventDto;
 
+    const sRes = await fetch(`${process.env.API_URL}/api/events/${id}/reservations`, { cache: "no-store" });
+    const seats = (await sRes.json()) as SeatsDto;
+
     return (
         <main className="mx-auto max-w-xl p-6">
             <EventCard title={event.title} startsAt={event.startsAt} venue={event.venue} city={event.city} capacity={event.capacity} />
-            {/* ZAHTEV 7 i 8: slobodna mesta i forma za rezervaciju */}
+            <SeatsInfo free={seats.free} capacity={seats.capacity} />
+            {seats.free > 0 && <ReservationForm eventId={event.id} />}
         </main>
     );
 }

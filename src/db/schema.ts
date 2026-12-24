@@ -18,4 +18,11 @@ export const events = pgTable("events", {
     createdAt: timestamp("created_at").defaultNow(),
 });
 
-// ZAHTEV 4: tabela reservations
+// rezervacije mesta na događaju
+export const reservations = pgTable("reservations", {
+    id: uuid().primaryKey().defaultRandom(),
+    eventId: uuid("event_id").references(() => events.id).notNull(),
+    name: varchar({ length: 100 }).notNull(),
+    seats: integer().notNull(),
+    createdAt: timestamp("created_at").defaultNow(),
+});
