@@ -13,18 +13,21 @@ export default function ReservationForm({ eventId }: { eventId: string }) {
         e.preventDefault();
         setError("");
 
+        // ZAHTEV 8: poslati POST sa name i seats (seats kao broj)
         const res = await fetch(`/api/events/${eventId}/reservations`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name, seats: Number(seats) }),
         });
 
+        // ZAHTEV 8: neuspeh, upisati poruku iz odgovora u error
         if (!res.ok) {
             const data = await res.json();
             setError(data.error);
             return;
         }
 
+        // ZAHTEV 8: uspeh, isprazniti polja i osvežiti stranicu
         setName("");
         setSeats("1");
         router.refresh();

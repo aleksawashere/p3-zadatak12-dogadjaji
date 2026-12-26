@@ -1,9 +1,14 @@
 type Props = {
+    // ZAHTEV 8: props za slobodna i ukupna mesta
     free: number;
     capacity: number;
 };
 
-export default function SeatsInfo({ free, capacity }: Props) {
-    if (free === 0) return <p className="mt-4 font-semibold text-red-700">Rasprodato</p>;
-    return <p className="mt-4 font-semibold">{`Slobodno mesta: ${free} od ${capacity}`}</p>;
+export default function SeatsInfo(props: Props) {
+    return (
+        <p className="mt-4 font-semibold">
+            {/* ZAHTEV 8: broj slobodnih mesta, ili tekst kada ih nema */}
+            {props.free === 0 ? "Rasprodato" : `Slobodno mesta: ${props.free} od ${props.capacity}`}
+        </p>
+    );
 }
